@@ -55,8 +55,11 @@ if (-not $SkipJava) {
     Write-Host "using $gradle"
 
     Push-Location "$root\server\MinecraftTunnel"
-    Step "Java: build + tests" { & $gradle build }
-    Step "Java: regenerate shared test vectors" { & $gradle generateTestVectors }
+    # --no-daemon: a background Gradle daemon would outlive this script and keep
+    # the console/stdout handle open, which makes redirected runs look frozen.
+    Step "Java: build + tests" { & $gradle --no-daemon --console=plain build }
+    Step "Java: regenerate shared test vectors" { & $gradle --no-daemon --console=plain generateTestVectors }
+    & $gradle --stop *> $null   # clean up any daemon a previous run left behind
     Pop-Location
 
     $jar = Get-Item "$root\server\MinecraftTunnel\build\libs\MinecraftTunnel-*.jar" |
