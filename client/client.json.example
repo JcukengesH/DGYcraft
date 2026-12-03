@@ -1,0 +1,13 @@
+{
+  "host": "127.0.0.1",
+  "port": 25565,
+  "username": "TunnelClient",
+  "channel": "minecrafttunnel:transport",
+  "pskBase64": "REPLACE-WITH-BASE64-SECRET-FROM-SERVER",
+  "connectTimeoutMs": 10000,
+  "helloTimeoutMs": 10000,
+  "pingTimeoutMs": 5000,
+  "maxMessageSize": 16384,
+  "maxFragmentBody": 8192,
+  "maxReassembledSize": 1048576
+}

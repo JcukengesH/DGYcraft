@@ -1,0 +1,23 @@
+# Build outputs (regenerate with .\build.ps1)
+bin/
+obj/
+dist/
+server/MinecraftTunnel/build/
+server/MinecraftTunnel/.gradle/
+.gradle/
+
+# IDE / OS
+*.user
+.vs/
+.idea/
+Thumbs.db
+
+# Secrets - never commit
+secret.key
+plugins/MinecraftTunnel/secret.key
+client.json
+*.pem
+
+# Local test server runtime dir
+server-test/
+*.log

@@ -1,0 +1,52 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.minecrafttunnel'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
+}
+
+jar {
+    archiveFileName = "MinecraftTunnel-${project.version}.jar"
+    manifest {
+        attributes(
+            'Implementation-Title': 'MinecraftTunnel',
+            'Implementation-Version': project.version
+        )
+    }
+}
+
+tasks.register('generateTestVectors', JavaExec) {
+    group = 'tools'
+    description = 'Regenerate ../../protocol/test-vectors.json (shared Java <-> C# vectors)'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.minecrafttunnel.server.tools.VectorGenerator'
+    args = [rootProject.file('../../protocol/test-vectors.json').absolutePath]
+}

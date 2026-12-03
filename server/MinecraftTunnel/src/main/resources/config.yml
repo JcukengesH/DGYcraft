@@ -1,0 +1,42 @@
+# MinecraftTunnel transport configuration (see protocol/PROTOCOL.md)
+
+# Custom Payload channel used for the transport.
+channel: minecrafttunnel:transport
+
+# Maximum size of a single MTN message (header + payload + auth tag).
+# Protocol hard limit; must be >= 64 and <= 32767 (Bukkit payload limit).
+max-message-size: 16384
+
+# Maximum size of one logical (re)assembled message after fragment reassembly.
+max-reassembled-size: 1048576
+
+# Maximum fragment body size (DATA envelope only).
+max-fragment-body: 8192
+
+# Per-player message rate limiting (token bucket).
+rate-limit:
+  capacity: 128
+  refill-per-second: 128
+
+# Seconds to wait for HELLO after join before dropping the transport state.
+hello-timeout-seconds: 10
+# Seconds without transport activity before an established session is closed.
+idle-timeout-seconds: 300
+# Seconds before an incomplete fragmented message is discarded.
+fragment-timeout-seconds: 30
+# Concurrent partial reassemblies allowed per player.
+max-pending-reassemblies: 16
+
+# Behaviour of received DATA messages.
+echo-data: true      # loop each complete message back to its sender
+forward-data: false  # also deliver complete messages to all other established clients
+
+# Pre-shared transport secret (base64, 16..64 bytes). Resolution order:
+#   1. environment variable MINECRAFTTUNNEL_SECRET
+#   2. this file name, relative to plugins/MinecraftTunnel/ (or absolute path)
+# The file is auto-generated on first start if missing — copy its content to
+# the client configuration. Do NOT commit real secrets.
+secret-key-file: secret.key
+
+# Log every message (INFO is disabled by default; only connect/auth/errors).
+verbose-logging: false
